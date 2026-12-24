@@ -97,6 +97,11 @@ Commands and permissions:
 - Farm designs: public [donut.build](https://www.donut.build/) schematics; see each file in `src/main/resources/farms/` for its `sourceUrl`. Container contents and sign text are intentionally not imported, so inventories start empty.
 - Income fields are configurable estimates and depend on the server economy, sale prices, and farm uptime.
 
+## Contributors
+
+- **Kyrox (rx7q)** — author: concept, design, and original implementation (September 2026).
+- **Codex (OpenAI)** — AI pair programmer that worked on the plugin alongside the author.
+
 ## Timeline and Prior Work
 
 **Summary.** kyroxFarmshop was built as an independent prototype between September 16 and September 26, 2026. To the best of the author's knowledge, it is the first documented implementation of the farm-shop concept for Paper SMP servers: buy a farm from a GUI, receive a single-use deployment tool, preview and rotate the placement, confirm, and have the farm built under protection with paced timing. It predates every public reference to a similar system that we are aware of: the SharkSMP `/builds` Shorts showing instant farm/build pasting (from December 7, 2026) and the December 22, 2026 Short in which Jangy (SharkSMP) describes DrDonut floating a similar farm/build buying idea on stream. The prototype was complete roughly two and a half months before those public references.
