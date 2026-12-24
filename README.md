@@ -100,7 +100,7 @@ Commands and permissions:
 ## Contributors
 
 - **Kyrox (rx7q)** — author: concept, design, and original implementation (September 2026).
-- **Codex (OpenAI)** — AI pair programmer that worked on the plugin alongside the author.
+- **ChatGPT Codex (OpenAI)** — AI coding assistant for this project.
 
 ## Timeline and Prior Work
 
