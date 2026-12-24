@@ -1,0 +1,19 @@
+id: bonemeal_farm
+designVersion: 4
+displayName: "&fBeginner Bone"
+description: "Compact redstone bonemeal design from donut.build."
+outputType: "Bone meal"
+price: 3500
+icon: BONE_MEAL
+schematic: bonemeal_farm.schem
+width: 17
+length: 21
+height: 12
+buildTimeSeconds: 150
+maxBlocksPerTick: 64
+guiSlot: 12
+requirements: "Seeds, moss, bonemeal, storage"
+estimatedMaterialCost: 1653651.74
+estimatedMoneyPerHour: 600000
+moneySpeedRating: 2
+sourceUrl: "https://www.donut.build/schematic/beginner-bonemeal-farm"

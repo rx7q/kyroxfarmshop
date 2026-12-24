@@ -1,0 +1,105 @@
+buildscript {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.guardsquare:proguard-gradle:7.7.0"
+    }
+}
+
+plugins {
+    id "java"
+}
+
+group = "com.kyrox"
+version = "1.0.0"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+    maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
+    maven { url = uri("https://repo.enginehub.org/repo/") }
+}
+
+dependencies {
+    // Compile against the first 1.21 API so accidental calls to newer-only
+    // methods cannot enter the Java 21 release jar. Paper 26.x runs it on Java 25.
+    compileOnly "io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT"
+    compileOnly "com.github.MilkBowl:VaultAPI:1.7.1"
+    compileOnly "com.sk89q.worldedit:worldedit-bukkit:7.3.17"
+    testImplementation "org.junit.jupiter:junit-jupiter:6.0.1"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:6.0.1"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+    options.compilerArgs += ["-Xlint:all", "-parameters"]
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+tasks.named("jar") {
+    archiveBaseName = "kyroxFarmshop"
+    archiveClassifier = "plain"
+    destinationDirectory = layout.buildDirectory.dir("intermediates")
+    manifest {
+        attributes(
+                "Implementation-Title": "kyroxFarmshop",
+                "Implementation-Version": project.version,
+                "Built-By": "Kyrox"
+        )
+    }
+}
+
+tasks.named("build") {
+    dependsOn(tasks.named("obfuscateRelease"))
+}
+
+tasks.register("obfuscateRelease", proguard.gradle.ProGuardTask) {
+    dependsOn(tasks.named("jar"))
+    injars(tasks.named("jar").flatMap { it.archiveFile })
+    outjars(layout.buildDirectory.file("libs/kyroxFarmshop-${project.version}.jar"))
+    configuration("proguard-rules.pro")
+    libraryjars("${System.getProperty('java.home')}/jmods/java.base.jmod")
+    libraryjars(configurations.compileClasspath)
+}
+
+tasks.register("compileSchematicTool", JavaCompile) {
+    source = fileTree("tools") { include "**/*.java" }
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir("schematic-tool/classes")
+    javaCompiler = javaToolchains.compilerFor(java.toolchain)
+    options.encoding = "UTF-8"
+}
+
+tasks.register("generateSchematics", JavaExec) {
+    dependsOn(tasks.named("compileSchematicTool"))
+    classpath = files(tasks.named("compileSchematicTool").get().destinationDirectory)
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    mainClass = "com.kyrox.farmshop.tools.SchematicGenerator"
+    args(file("src/main/resources/farms").absolutePath)
+    if (project.hasProperty("forceSchematics")) args("--force")
+}
+
+tasks.register("verifySchematics", JavaExec) {
+    dependsOn(tasks.named("generateSchematics"))
+    classpath = files(tasks.named("compileSchematicTool").get().destinationDirectory)
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    mainClass = "com.kyrox.farmshop.tools.SchematicVerifier"
+    args(file("src/main/resources/farms").absolutePath)
+}
+
+tasks.named("check") {
+    dependsOn(tasks.named("verifySchematics"))
+}
+
+tasks.named("processResources") {
+    dependsOn(tasks.named("generateSchematics"))
+}

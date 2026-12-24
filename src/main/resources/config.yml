@@ -1,0 +1,231 @@
+build-time-seconds: 150
+preview-mode: GHOST
+
+# The shop command is registered dynamically. Change it here or use
+# /farmadmin setcommand <name>. Do not include the leading slash.
+commands:
+  shop:
+    name: shopfarms
+    permission: farmdeployer.shop
+    # TRUE, FALSE, OP, or NOT_OP. Set FALSE to use only permission grants
+    # or /farmadmin grant <onlinePlayer>.
+    permission-default: TRUE
+    allowed-players: []
+
+# Every shop element below can be changed and reloaded without rebuilding.
+# All slot numbers are one-based (1..rows*9).
+gui:
+  shop:
+    title: "&0&l✦ &6&lKyrox Farmshop &0&l✦"
+    rows: 6
+    filler-material: BLACK_STAINED_GLASS_PANE
+    accent-material: ORANGE_STAINED_GLASS_PANE
+    accent-slots: [1, 2, 3, 4, 5, 6, 7, 8, 9, 46, 47, 48, 49, 50, 51, 52, 53, 54]
+    farm-slots: [11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26]
+    header:
+      slot: 5
+      icon: GOLD_INGOT
+      name: "&6&lKYROX FARMS"
+      lore:
+        - "&7Compact farms • safe deployment"
+        - "&8Use &f/%command% &8to open this menu."
+    info:
+      slot: 50
+      icon: NETHER_STAR
+      name: "&6&lKyrox Farmshop"
+      lore:
+        - "&7Choose a farm to receive a safe"
+        - "&7one-use deployment tool."
+        - ""
+        - "&7Economy: &f%economy%"
+        - "&7Command: &f/%command%"
+        - "&8Drop a tool to transfer it safely."
+    card:
+      name: "%name%"
+      lore:
+        - "&8━━━━━━━━━━━━━━━━"
+        - "&7%description%"
+        - ""
+        - "&eSpecifications"
+        - "&7Output &8» &f%output%"
+        - "&7Size &8» &f%size%"
+        - "&7Blocks &8» &f%blocks%"
+        - "&7Build time &8» &f%time%"
+        - "&7Safety speed &8» &f%speed% blocks/tick"
+        - "&7Requirements &8» &f%requirements%"
+        - "&7Material cost &8» &e%material_cost%"
+        - "&7Money speed &8» &f%rating%"
+        - "&7Est. income &8» &e%income%"
+        - ""
+        - "&7Price &8» %price%"
+        - "&bSource &8» &f%source%"
+        - "%action%"
+        - "&8━━━━━━━━━━━━━━━━"
+  control:
+    title: "&0&l✦ &6Place Farm &8• %farm%"
+    rows: 3
+    filler-material: GRAY_STAINED_GLASS_PANE
+    accent-material: ORANGE_STAINED_GLASS_PANE
+    accent-slots: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    rotate-left:
+      slot: 11
+      material: ORANGE_WOOL
+      name: "&6&lRotate Left"
+      lore:
+        - "&7Turn the preview 90° left."
+        - "&e▸ Click to rotate"
+    rotate-right:
+      slot: 17
+      material: ORANGE_WOOL
+      name: "&6&lRotate Right"
+      lore:
+        - "&7Turn the preview 90° right."
+        - "&e▸ Click to rotate"
+    info:
+      slot: 12
+      material: COMPASS
+      name: "&e&lFarm Info"
+      lore:
+        - "&7Farm: &f%farm%"
+        - "&7Rotation: &f%rotation%°"
+        - "&7Footprint: &f%size%"
+        - "&7Blocks: &f%blocks%"
+        - "&7Build time: &f%time%"
+        - "&7Safety speed: &f%speed% blocks/tick"
+    confirm:
+      slot: 14
+      valid-material: LIME_WOOL
+      invalid-material: GRAY_WOOL
+      valid-name: "&a&lConfirm Build"
+      invalid-name: "&7Confirm Build"
+      valid-lore:
+        - "&7Start the protected &f%time% &7build."
+        - "&a▸ Click to begin construction"
+      invalid-lore:
+        - "&cPlacement is invalid."
+        - "&7Check surroundings or obstacle."
+    cancel:
+      slot: 16
+      material: RED_WOOL
+      name: "&c&lCancel"
+      lore:
+        - "&7Close this preview safely."
+
+  # Purchase confirmation dialog. Prevents accidental clicks in shop.
+  confirmation:
+    enabled: true
+    title: "&0&l✦ &6Confirm Purchase &8• %farm%"
+    rows: 3
+    filler-material: BLACK_STAINED_GLASS_PANE
+    accent-material: ORANGE_STAINED_GLASS_PANE
+    accent-slots: [1, 2, 3, 4, 5, 6, 7, 8, 9, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+    farm-slot: 14
+    confirm-button:
+      slot: 12
+      material: LIME_CONCRETE
+      name: "&a&l✔ CONFIRM PURCHASE"
+      lore:
+        - "&7Click to confirm purchase of &e%farm%&7."
+        - ""
+        - "&7Price: &f%price%"
+        - "&a▸ Tool will be added to your inventory."
+    cancel-button:
+      slot: 16
+      material: RED_CONCRETE
+      name: "&c&l✖ CANCEL"
+      lore:
+        - "&7Click to cancel and return to shop."
+        - "&7No money will be charged."
+
+  sounds:
+    open: "UI_BUTTON_CLICK"
+    click: "UI_BUTTON_CLICK"
+    rotate: "UI_BUTTON_CLICK"
+    purchase: "ENTITY_PLAYER_LEVELUP"
+    confirm: "ENTITY_PLAYER_LEVELUP"
+    cancel: "UI_BUTTON_CLICK"
+    error: "ENTITY_VILLAGER_NO"
+
+# Only these bundled farms are shown by default. Add custom farm ids here if
+# you want to expose additional definitions from the farms directory.
+enabled-farms:
+  - kelp_farm
+  - bonemeal_farm
+  - sea_pickle_farm
+  - sugar_cane_farm
+
+# Main-thread placement guard. Blocks are placed in controlled batches so a
+# large schematic cannot monopolise a tick and cause a TPS spike.
+performance:
+  # A farm YAML can override this with maxBlocksPerTick.
+  default-blocks-per-tick: 64
+  # Absolute safety ceiling, including values set through /farmadmin setspeed.
+  hard-max-blocks-per-tick: 256
+  max-millis-per-tick: 2
+
+economy:
+  # false = every farm is free, regardless of the price in its farm YAML.
+  # true = prices are charged through the Vault economy provider.
+  enabled: false
+  # Display only. Vault's installed economy provider remains the source of funds.
+  currency-display: "$"
+
+preview:
+  fallback-for-geyser: true
+  max-particles: 2000
+
+placement:
+  respect-world-border: true
+  push-players:
+    enabled: true
+    horizontal-force: 1.1
+    vertical-force: 0.45
+  replaceable-materials:
+    - AIR
+    - CAVE_AIR
+    - VOID_AIR
+    - SHORT_GRASS
+    - GRASS
+    - TALL_GRASS
+    - FERN
+    - LARGE_FERN
+    - DEAD_BUSH
+    - SNOW
+    - VINE
+    - WATER
+    - LAVA
+
+# Real-time progress display and sound settings during farm construction
+progress-display:
+  bossbar:
+    enabled: true
+    color: GREEN # GREEN, BLUE, PINK, PURPLE, RED, WHITE, YELLOW
+    style: SOLID # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  actionbar:
+    enabled: true
+    format: "&e&l%farm% &8» &a%percent%% &8[&f%bar%&8] &7%time% left"
+    bar-length: 20
+    bar-character: "■"
+    bar-completed-color: "&a"
+    bar-remaining-color: "&7"
+  title-on-complete:
+    enabled: true
+    title: "&a&lFARM COMPLETED!"
+    subtitle: "&f%farm% &7has been successfully built."
+    fade-in: 10
+    stay: 60
+    fade-out: 20
+  sounds:
+    build-start: "BLOCK_ANVIL_USE"
+    build-complete: "UI_TOAST_CHALLENGE_COMPLETE"
+    build-cancel: "BLOCK_NOTE_BLOCK_BASS"
+
+limits:
+  max-template-blocks: 100000
+  max-active-builds-per-player: 1
+  # Global guard for retained rollback snapshots. Keep this below your RAM budget.
+  max-active-builds: 4
+  max-active-build-blocks: 5000
+
+safety:
+  rollback-on-disable: true

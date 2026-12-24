@@ -1,0 +1,61 @@
+name: kyroxFarmshop
+version: 1.0.0
+main: com.kyrox.farmshop.KyroxFarmshopPlugin
+api-version: '1.20'
+author: Kyrox
+description: Premium SMP farm shop with safe previews and exact-duration builds.
+website: https://github.com/rx7q/kyroxfarmshop
+softdepend:
+  - Vault
+  - WorldEdit
+  - FastAsyncWorldEdit
+  - WorldGuard
+  - GriefPrevention
+  - Lands
+  - Towny
+  - Geyser-Spigot
+  - floodgate
+commands:
+  farmreload:
+    description: Reload farm definitions and configuration.
+    usage: /farmreload
+    permission: farmdeployer.reload
+  farmgive:
+    description: Give a player a farm deployment tool.
+    usage: /farmgive <player> <farmId>
+    permission: farmdeployer.give
+  farmcancel:
+    description: Cancel and safely roll back a farm build or preview.
+    usage: /farmcancel [player]
+    permission: farmdeployer.admin
+  farmlist:
+    description: List configured farms.
+    usage: /farmlist
+    permission: farmdeployer.admin
+  farmdebug:
+    description: Show kyroxFarmshop diagnostics.
+    usage: /farmdebug
+    permission: farmdeployer.admin
+  farmadmin:
+    description: Configure farms, the shop GUI, command, permission, time, and speed.
+    usage: /farmadmin help
+    permission: farmdeployer.admin
+permissions:
+  farmdeployer.shop:
+    default: true
+  farmdeployer.use:
+    default: true
+  farmdeployer.admin:
+    default: op
+    children:
+      farmdeployer.shop: true
+      farmdeployer.use: true
+      farmdeployer.reload: true
+      farmdeployer.give: true
+      farmdeployer.bypass: true
+  farmdeployer.reload:
+    default: op
+  farmdeployer.give:
+    default: op
+  farmdeployer.bypass:
+    default: op

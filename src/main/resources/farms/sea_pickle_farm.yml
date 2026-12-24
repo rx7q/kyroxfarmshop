@@ -1,0 +1,19 @@
+id: sea_pickle_farm
+designVersion: 4
+displayName: "&aEasy Pickle"
+description: "Small bonemeal-powered sea pickle farm from donut.build."
+outputType: "Sea pickle"
+price: 2500
+icon: SEA_PICKLE
+schematic: sea_pickle_farm.schem
+width: 11
+length: 12
+height: 4
+buildTimeSeconds: 150
+maxBlocksPerTick: 64
+guiSlot: 13
+requirements: "Bonemeal, sea pickle, storage"
+estimatedMaterialCost: 302602.00
+estimatedMoneyPerHour: 900000
+moneySpeedRating: 3
+sourceUrl: "https://www.donut.build/schematic/easy-sea-pickle-farm"

@@ -1,0 +1,19 @@
+id: sugar_cane_farm
+designVersion: 4
+displayName: "&2Sugar Cane"
+description: "Compact sugar cane module from donut.build; add collection below."
+outputType: "Sugar cane"
+price: 4000
+icon: SUGAR_CANE
+schematic: sugar_cane_farm.schem
+width: 7
+length: 34
+height: 5
+buildTimeSeconds: 150
+maxBlocksPerTick: 64
+guiSlot: 14
+requirements: "Sugar cane, sand, water, collection hoppers"
+estimatedMaterialCost: 1400255.85
+estimatedMoneyPerHour: 2800000
+moneySpeedRating: 4
+sourceUrl: "https://www.donut.build/schematic/sugar-cane-farm-module"

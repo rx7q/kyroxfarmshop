@@ -1,0 +1,19 @@
+id: kelp_farm
+designVersion: 4
+displayName: "&bFast Kelp"
+description: "Small redstone kelp module from donut.build."
+outputType: "Kelp"
+price: 3000
+icon: KELP
+schematic: kelp_farm.schem
+width: 4
+length: 5
+height: 7
+buildTimeSeconds: 150
+maxBlocksPerTick: 64
+guiSlot: 11
+requirements: "Kelp, water, storage"
+estimatedMaterialCost: 166157.06
+estimatedMoneyPerHour: 2550000
+moneySpeedRating: 4
+sourceUrl: "https://www.donut.build/schematic/small-fast-kelp-farm"

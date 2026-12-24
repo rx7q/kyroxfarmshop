@@ -1,0 +1,58 @@
+prefix: "&6&lFarmShop &8» &r"
+purchase-success: "{prefix}&aPurchased &f{farm} &afor &e{price}&a. Your one-use deployer is ready."
+not-enough-money: "{prefix}&cYou need &e{price}&c to purchase this farm."
+economy-unavailable: "{prefix}&cPurchases are temporarily disabled because no Vault economy provider is available."
+inventory-full: "{prefix}&cYour inventory is full."
+preview-started: "{prefix}&aPreviewing &f{farm}&a. Rotate or confirm in the control menu."
+preview-cancelled: "{prefix}&ePreview cancelled."
+no-preview: "{prefix}&cYou do not have an active farm preview."
+invalid-placement: "{prefix}&cThis placement is invalid&7 ({detail})&c."
+space-occupied: "{prefix}&cThe farm footprint is not clear&7 ({detail})&c."
+chunks-not-loaded: "{prefix}&cAll chunks in the footprint must already be loaded."
+outside-world-border: "{prefix}&cThe farm would cross the world border."
+area-reserved: "{prefix}&cThis area is reserved for an active farm build."
+protected-area: "{prefix}&cYou cannot build a farm in this protected area."
+farm-too-large: "{prefix}&cThis farm exceeds the configured safety limit of {detail} blocks."
+farm-unavailable: "{prefix}&cThis farm is unavailable&7 ({detail})&c."
+invalid-tool: "{prefix}&cThat deployer is invalid, already used, or belongs to another player."
+build-already-in-progress: "{prefix}&cYou already have an active farm build."
+build-capacity-reached: "{prefix}&cThe server is currently at its safe farm-build capacity. Try again shortly."
+build-confirmed: "{prefix}&a{farm} construction started. It will finish in &e{time}&a."
+build-completed: "{prefix}&a{farm} construction completed!"
+build-cancelled: "{prefix}&eThe {farm} build was cancelled and placed blocks were rolled back safely."
+progress-bossbar: "&6{farm} &8| &e{percent}% &8| &f{time} remaining"
+progress-hologram: "&6&l{farm} &8• &e{percent}% &8• &f{time} remaining"
+farm-info: "{prefix}&7A preview is active. Use the orange buttons to rotate and the green button to confirm."
+players-only: "{prefix}&cThis command can only be used by a player."
+no-permission: "{prefix}&cYou do not have permission to do that."
+reloaded: "{prefix}&aReloaded &f{count} &afarm definitions."
+usage-farmgive: "{prefix}&cUsage: /farmgive <player> <farmId>"
+player-not-found: "{prefix}&cThat player is not online."
+give-success: "{prefix}&aGave &f{farm} &ato &f{player}&a."
+cancel-success: "{prefix}&aThe requested preview/build was cancelled."
+nothing-to-cancel: "{prefix}&7There is no active preview or build for that player."
+farm-list-header: "&6&lConfigured farms"
+farm-list-entry: "&8• &f{id} &7- {farm} &8[{status}&8]"
+debug: "{prefix}&7Farms: &f{farms} &8| &7Builds: &f{builds} &8| &7Issued tokens: &f{tokens}"
+admin-updated: "{prefix}&aUpdated &f{target}&a: &e{value}&a."
+admin-invalid: "{prefix}&cInvalid value. Expected: &f{expected}&c."
+admin-help: |-
+  &6&lKyrox Farm Admin
+  &e/farmadmin reload &7- reload everything
+  &e/farmadmin enable|disable <farm>
+  &e/farmadmin settime <farm> <seconds>
+  &e/farmadmin setspeed <farm> <blocksPerTick>
+  &e/farmadmin seticon <farm> [material] &7(or hold an item)
+  &e/farmadmin setname <farm> <name>
+  &e/farmadmin setdescription|setoutput|setrequirements <farm> <text>
+  &e/farmadmin setprice <farm> <price>
+  &e/farmadmin setschematic <farm> <file.schem> [width length height]
+  &e/farmadmin setdimensions <farm> <width> <length> <height>
+  &e/farmadmin setslot <farm> <0-54>
+  &e/farmadmin setcommand <name>
+  &e/farmadmin setpermission <node>
+  &e/farmadmin setpermissiondefault <TRUE|FALSE|OP|NOT_OP>
+  &e/farmadmin grant|revoke <onlinePlayer>
+  &e/farmadmin guititle <title>
+  &e/farmadmin guirows <1-6>
+  &e/farmadmin guifiller|guiaccent <material>
